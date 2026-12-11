@@ -75,6 +75,12 @@ export function CreatePostForm({ posts }: { posts: PostListItem[] }) {
 
         <SubmitButton />
 
+        {state?.formError && (
+          <p className="text-sm text-red-600" role="alert">
+            {state.formError}
+          </p>
+        )}
+
         {state?.success && (
           <p className="text-sm text-green-700" role="status">
             Post published successfully!

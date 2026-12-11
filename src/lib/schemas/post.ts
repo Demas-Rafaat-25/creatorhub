@@ -17,6 +17,7 @@ export type PostFormValues = z.infer<typeof PostSchema>;
 // Shape returned by the createPost Server Action (consumed by useActionState)
 export type PostFormState = {
   success?: boolean;
+  formError?: string;
   errors: {
     title?: string[];
     content?: string[];
