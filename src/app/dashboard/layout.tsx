@@ -3,6 +3,7 @@ import Link from "next/link";
 const items: { href: string; label: string }[] = [
   { href: "/dashboard", label: "Overview" },
   { href: "/dashboard/posts", label: "Posts" },
+  { href: "/admin", label: "Admin" },
 ];
 
 export default function DashboardLayout({
@@ -23,6 +24,13 @@ export default function DashboardLayout({
               </li>
             ))}
           </ul>
+          {/* Plain anchor: this is an Auth.js route, not a Next.js page */}
+          <a
+            href="/api/auth/signout"
+            className="mt-6 block text-sm text-slate-500 hover:underline"
+          >
+            Sign out
+          </a>
         </nav>
       </aside>
       <div className="flex-1">{children}</div>
