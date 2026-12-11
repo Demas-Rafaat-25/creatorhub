@@ -9,7 +9,7 @@ export default function HomePage() {
       </p>
       <Link
         href="/blog"
-        className="mt-8 inline-block rounded bg-slate-900 px-5 py-2 text-white"
+        className="mt-8 inline-block rounded bg-brand-500 px-5 py-2 text-brand-foreground hover:bg-brand-600"
       >
         Read the blog
       </Link>
