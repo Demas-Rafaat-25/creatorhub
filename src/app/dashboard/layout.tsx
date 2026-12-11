@@ -2,6 +2,7 @@ import Link from "next/link";
 
 const items: { href: string; label: string }[] = [
   { href: "/dashboard", label: "Overview" },
+  { href: "/dashboard/posts", label: "Posts" },
 ];
 
 export default function DashboardLayout({
