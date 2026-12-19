@@ -12,6 +12,28 @@ const nextConfig: NextConfig = {
       expire: 3600, // hard expire after 1 hour
     },
   },
+  // Security headers for every route
+  async headers() {
+    return [
+      {
+        source: "/(.*)",
+        headers: [
+          {
+            key: "X-Frame-Options",
+            value: "DENY", // Prevents embedding inside external <iframe> elements
+          },
+          {
+            key: "X-Content-Type-Options",
+            value: "nosniff", // Forces the browser to adhere to the declared Content-Type
+          },
+          {
+            key: "Referrer-Policy",
+            value: "strict-origin-when-cross-origin",
+          },
+        ],
+      },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {
