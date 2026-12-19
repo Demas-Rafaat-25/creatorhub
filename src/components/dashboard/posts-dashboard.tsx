@@ -19,6 +19,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { DashboardNav } from "@/components/dashboard/dashboard-nav";
+import { CreatePostForm } from "@/components/forms/create-post-form";
 import { SettingsForm } from "@/components/dashboard/settings-form";
 import type { DashboardPost } from "@/lib/dashboard-posts";
 import { cn } from "@/lib/utils";
@@ -85,6 +86,11 @@ export function PostsDashboard({
       {/* Posts tab: hidden (not unmounted) while Settings is visible */}
       <Activity mode={currentTab === "posts" ? "visible" : "hidden"}>
         <section aria-label="Posts library" className="space-y-4">
+          <div className="rounded-md border p-4">
+            <h2 className="mb-3 text-lg font-semibold">New post</h2>
+            <CreatePostForm />
+          </div>
+
           <input
             type="search"
             aria-label="Filter posts"

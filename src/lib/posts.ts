@@ -1,7 +1,10 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { getAllPosts, type Post } from "@/lib/posts-store";
+import { getPostCoverImage } from "@/lib/post-images";
 
 export type { Post };
+
+export type PostWithCover = Post & { coverImage: string };
 
 export type Creator = {
   id: string;
@@ -38,7 +41,7 @@ export async function getFeaturedCreators(): Promise<Creator[]> {
   return MOCK_CREATORS;
 }
 
-export async function getPostBySlug(slug: string): Promise<Post | null> {
+export async function getPostBySlug(slug: string): Promise<PostWithCover | null> {
   "use cache";
   cacheLife("hours");
   cacheTag("posts");
@@ -46,5 +49,6 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
 
   await delay(500);
   const all = await getAllPosts();
-  return all.find((p) => p.slug === slug) ?? null;
+  const post = all.find((p) => p.slug === slug);
+  return post ? { ...post, coverImage: getPostCoverImage(post.slug) } : null;
 }

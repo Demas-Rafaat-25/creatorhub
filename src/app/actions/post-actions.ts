@@ -1,17 +1,30 @@
 "use server";
 
-import { revalidatePath, updateTag } from "next/cache";
-import { PostSchema, type PostFormState } from "@/lib/schemas/post";
-import { insertPublishedPost } from "@/lib/posts-store";
+import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
+import { db } from "@/lib/db";
+import { PostSchema, type PostFormState } from "@/lib/schemas/post";
+
+function slugify(title: string): string {
+  return title
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
 
 export async function createPost(
   previousState: PostFormState | null,
   formData: FormData,
 ): Promise<PostFormState> {
-  // Defense in depth: never rely on proxy.ts alone. Verify the role here too.
+  // Defense in depth: never rely on proxy.ts alone. Check the session here too.
   const session = await auth();
-  const role = session?.user?.role;
+  const userId = session?.user?.id;
+  if (!userId) {
+    return { errors: {}, formError: "You must be signed in to publish a post." };
+  }
+
+  const role = session.user.role;
   if (role !== "ADMIN" && role !== "EDITOR") {
     return { errors: {}, formError: "You are not allowed to publish posts." };
   }
@@ -29,12 +42,27 @@ export async function createPost(
     };
   }
 
-  // Persist post
-  await insertPublishedPost(result.data);
+  try {
+    await db.post.create({
+      data: {
+        title: result.data.title,
+        content: result.data.content,
+        // random suffix keeps the unique slug collision-free without an extra query
+        slug: `${slugify(result.data.title) || "post"}-${crypto.randomUUID().slice(0, 8)}`,
+        published: true,
+        authorId: userId,
+      },
+    });
+  } catch (error) {
+    console.error("createPost failed:", error);
+    return {
+      errors: {},
+      formError: "Could not save your post. Please try again.",
+      values: result.data,
+    };
+  }
 
-  // Expire the cached 'posts' data right away (read-your-own-writes),
-  // then trigger the route-level UI refresh
-  updateTag("posts");
+  // Trigger UI refresh
   revalidatePath("/dashboard/posts");
   revalidatePath("/blog");
 
