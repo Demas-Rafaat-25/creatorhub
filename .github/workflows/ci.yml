@@ -1,0 +1,36 @@
+name: CI Quality Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main, "lab-*"]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # prisma.config.ts requires DATABASE_URL to exist. CI never connects to a database
+      # (unit tests mock Prisma), so a placeholder is enough. Never put real secrets here.
+      DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npx prisma generate # Generate Prisma Client types in CI
+      - run: npm run typecheck # next typegen + tsc --noEmit
+      - run: npm run lint # Biome check
+      - run: npm run test:run # Vitest unit & integration test suite
+      - run: npm run build # Catches build-only failures (client/server boundaries, route config)

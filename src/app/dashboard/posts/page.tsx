@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { auth } from "@/auth";
 import { PostsDashboard } from "@/components/dashboard/posts-dashboard";
-import { PAGE_SIZE, getDashboardPosts } from "@/lib/dashboard-posts";
+import { getDashboardPosts, PAGE_SIZE } from "@/lib/dashboard-posts";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
@@ -10,17 +10,11 @@ function first(value: string | string[] | undefined): string | undefined {
 }
 
 // Server Component: the page shell is static, the data part streams in
-export default function DashboardPostsPage({
-  searchParams,
-}: {
-  searchParams: SearchParams;
-}) {
+export default function DashboardPostsPage({ searchParams }: { searchParams: SearchParams }) {
   return (
     <section>
       <h1 className="text-3xl font-bold">Posts</h1>
-      <p className="mt-2 text-muted-foreground">
-        Search, browse and preview your content.
-      </p>
+      <p className="mt-2 text-muted-foreground">Search, browse and preview your content.</p>
       <div className="mt-6">
         <Suspense fallback={<PostsSkeleton />}>
           <PostsContent searchParams={searchParams} />
@@ -38,10 +32,7 @@ async function PostsContent({ searchParams }: { searchParams: SearchParams }) {
   const page = Number.isFinite(requestedPage) && requestedPage >= 1 ? requestedPage : 1;
   const currentTab = first(sp.tab) === "settings" ? "settings" : "posts";
 
-  const [session, result] = await Promise.all([
-    auth(),
-    getDashboardPosts({ q, page }),
-  ]);
+  const [session, result] = await Promise.all([auth(), getDashboardPosts({ q, page })]);
 
   return (
     <PostsDashboard

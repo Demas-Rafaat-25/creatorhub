@@ -1,7 +1,7 @@
 import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, it, expect, vi, beforeEach } from "vitest";
 import type { Mock } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createPost } from "@/app/actions/post-actions";
 import type { PostFormState } from "@/lib/schemas/post";
 import { CreatePostForm } from "./create-post-form";
@@ -31,9 +31,7 @@ describe("CreatePostForm Integration Tests", () => {
     await user.type(titleInput, "Hi");
     await user.click(submitBtn);
 
-    expect(
-      await screen.findByText(/title must be at least 3 characters/i),
-    ).toBeInTheDocument();
+    expect(await screen.findByText(/title must be at least 3 characters/i)).toBeInTheDocument();
   });
 
   it("exposes the error accessibly and keeps what the user typed", async () => {
@@ -70,9 +68,7 @@ describe("CreatePostForm Integration Tests", () => {
     await user.type(screen.getByRole("textbox", { name: /content/i }), "short");
     await user.click(screen.getByRole("button", { name: /publish/i }));
 
-    expect(
-      await screen.findByText(/content must be at least 10 characters/i),
-    ).toBeInTheDocument();
+    expect(await screen.findByText(/content must be at least 10 characters/i)).toBeInTheDocument();
     expect(screen.getByRole("textbox", { name: /content/i })).toBeInvalid();
     expect(screen.getByRole("textbox", { name: /title/i })).toBeValid();
   });

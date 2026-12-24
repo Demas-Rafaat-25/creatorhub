@@ -1,5 +1,5 @@
-import { Suspense } from "react";
 import { redirect } from "next/navigation";
+import { Suspense } from "react";
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
 
@@ -55,9 +55,7 @@ async function UsersTable() {
               <td className="py-2 pr-4">{u.name ?? "—"}</td>
               <td className="py-2 pr-4">{u.email ?? "—"}</td>
               <td className="py-2 pr-4">
-                <span
-                  className={`rounded px-2 py-0.5 text-xs font-semibold ${roleStyles[u.role]}`}
-                >
+                <span className={`rounded px-2 py-0.5 text-xs font-semibold ${roleStyles[u.role]}`}>
                   {u.role}
                 </span>
               </td>

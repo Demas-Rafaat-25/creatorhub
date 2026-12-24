@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
-import { PostSchema, type PostFormState } from "@/lib/schemas/post";
+import { type PostFormState, PostSchema } from "@/lib/schemas/post";
 
 function slugify(title: string): string {
   return title
@@ -14,7 +14,7 @@ function slugify(title: string): string {
 }
 
 export async function createPost(
-  previousState: PostFormState | null,
+  _previousState: PostFormState | null,
   formData: FormData,
 ): Promise<PostFormState> {
   // Defense in depth: never rely on proxy.ts alone. Check the session here too.

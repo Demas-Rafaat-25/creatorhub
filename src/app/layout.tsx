@@ -15,11 +15,7 @@ const links: { href: string; label: string }[] = [
   { href: "/dashboard", label: "Dashboard" },
 ];
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body className="flex min-h-screen flex-col bg-white text-slate-900">

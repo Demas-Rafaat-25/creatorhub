@@ -1,0 +1,18 @@
+# Railway deployment configuration.
+#
+# NOTE: Railway has deprecated "Config as Code" (railway.toml / railway.json). Existing services
+# keep reading this file until 2027-01-01 and new services may not read it at all, so the SAME
+# values must also be entered in the service settings in the Railway dashboard
+# (see docs/production-checklist.md, section 2).
+
+[build]
+# Nixpacks is no longer a valid builder: Railway builds Node apps with Railpack.
+builder = "RAILPACK"
+buildCommand = "bash scripts/railway-build.sh"
+
+[deploy]
+# Runs after the build and before the new version goes live, WITH access to the private network.
+preDeployCommand = ["npx prisma migrate deploy"]
+startCommand = "bash scripts/railway-start.sh"
+healthcheckPath = "/"
+healthcheckTimeout = 300

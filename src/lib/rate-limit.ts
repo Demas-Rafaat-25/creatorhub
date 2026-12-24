@@ -32,11 +32,7 @@ export type RateLimitResult = {
  * Counts one request for `ip` and reports whether it is over the limit.
  * Default: 120 requests per minute per IP.
  */
-export function checkRateLimit(
-  ip: string,
-  limit = 120,
-  windowMs = 60_000,
-): RateLimitResult {
+export function checkRateLimit(ip: string, limit = 120, windowMs = 60_000): RateLimitResult {
   const now = Date.now();
   sweepExpired(now, windowMs);
 

@@ -3,10 +3,7 @@ import { getFeaturedCreators, getPostFeed } from "@/lib/posts";
 
 export default async function BlogIndexPage() {
   // Independent requests: run them concurrently
-  const [posts, creators] = await Promise.all([
-    getPostFeed(),
-    getFeaturedCreators(),
-  ]);
+  const [posts, creators] = await Promise.all([getPostFeed(), getFeaturedCreators()]);
 
   return (
     <section>
@@ -32,8 +29,7 @@ export default async function BlogIndexPage() {
       <ul className="mt-3 space-y-1 text-sm">
         {creators.map((c) => (
           <li key={c.id}>
-            {c.name} <span className="text-slate-500">{c.handle}</span> ·{" "}
-            {c.posts} posts
+            {c.name} <span className="text-slate-500">{c.handle}</span> · {c.posts} posts
           </li>
         ))}
       </ul>

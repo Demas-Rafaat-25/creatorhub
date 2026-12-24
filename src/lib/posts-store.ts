@@ -16,8 +16,7 @@ const SEED_POSTS: Post[] = [
     excerpt: "Kicking off CreatorHub with a first look at the platform.",
     author: "Sara Ahmed",
     date: "2026-11-01",
-    content:
-      "Welcome to CreatorHub. This is the very first article published on the platform.",
+    content: "Welcome to CreatorHub. This is the very first article published on the platform.",
   },
   {
     slug: "second-post",
@@ -42,7 +41,8 @@ const SEED_POSTS: Post[] = [
 // In-memory storage. Kept on globalThis so it survives hot reloads in dev
 // and is shared between the different server bundles.
 const globalForStore = globalThis as unknown as { __creatorhubPosts?: Post[] };
-const posts: Post[] = (globalForStore.__creatorhubPosts ??= [...SEED_POSTS]);
+globalForStore.__creatorhubPosts ??= [...SEED_POSTS];
+const posts: Post[] = globalForStore.__creatorhubPosts;
 
 function slugify(title: string): string {
   return title
@@ -71,10 +71,7 @@ export async function insertPublishedPost(data: PostFormValues): Promise<Post> {
   const post: Post = {
     slug: uniqueSlug(data.title),
     title: data.title,
-    excerpt:
-      data.content.length > 100
-        ? `${data.content.slice(0, 100)}…`
-        : data.content,
+    excerpt: data.content.length > 100 ? `${data.content.slice(0, 100)}…` : data.content,
     author: "You",
     date: new Date().toISOString().slice(0, 10),
     content: data.content,
