@@ -1,5 +1,5 @@
-import { getPostFeed } from "@/lib/posts";
 import { getUserStats } from "@/lib/dashboard";
+import { getPostFeed } from "@/lib/posts";
 
 export default async function DashboardPage() {
   // Fetch independent streams concurrently
@@ -19,9 +19,7 @@ export default async function DashboardPage() {
         {cards.map((c) => (
           <div key={c.label} className="rounded border border-slate-200 p-4">
             <p className="text-sm text-slate-500">{c.label}</p>
-            <p className="mt-1 text-2xl font-bold">
-              {c.value.toLocaleString("en-US")}
-            </p>
+            <p className="mt-1 text-2xl font-bold">{c.value.toLocaleString("en-US")}</p>
           </div>
         ))}
       </div>

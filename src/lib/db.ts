@@ -1,6 +1,6 @@
 import "server-only";
-import { PrismaClient } from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
+import { PrismaClient } from "@prisma/client";
 
 // Singleton: in development, hot reloads re-evaluate modules, which would
 // otherwise create a new client (and connection pool) on every reload.

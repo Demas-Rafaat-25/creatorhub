@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { type NextRequest, NextResponse } from "next/server";
 import { getToken } from "next-auth/jwt";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
@@ -10,6 +10,20 @@ import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 // 120 requests per minute per IP. RATE_LIMIT_PER_MINUTE only exists so tests
 // and load checks can raise the ceiling; it is not needed in normal use.
 const RATE_LIMIT = Number.parseInt(process.env.RATE_LIMIT_PER_MINUTE ?? "", 10) || 120;
+
+// Must match how Auth.js named the session cookie when it was set, otherwise getToken()
+// looks for the wrong cookie and signed-in users get bounced back to the sign-in page.
+// Auth.js uses AUTH_URL when it is set, otherwise the x-forwarded-proto header. Behind a
+// TLS-terminating proxy (Railway, Vercel, ...) Next itself only ever sees plain http.
+function shouldUseSecureCookies(req: NextRequest): boolean {
+  const envUrl = process.env.AUTH_URL ?? process.env.NEXTAUTH_URL;
+  if (envUrl) return envUrl.startsWith("https:");
+
+  const forwardedProto = req.headers.get("x-forwarded-proto")?.split(",")[0]?.trim();
+  if (forwardedProto) return forwardedProto === "https";
+
+  return req.nextUrl.protocol === "https:";
+}
 
 function isUnder(pathname: string, base: string) {
   return pathname === base || pathname.startsWith(`${base}/`);
@@ -34,10 +48,10 @@ export async function proxy(req: NextRequest) {
     const token = await getToken({
       req,
       secret: process.env.AUTH_SECRET,
-      secureCookie: req.nextUrl.protocol === "https:",
+      secureCookie: shouldUseSecureCookies(req),
     });
 
-    if (isUnder(pathname, "/admin") && (!token || token.role !== "ADMIN")) {
+    if (isUnder(pathname, "/admin") && token?.role !== "ADMIN") {
       return NextResponse.redirect(new URL("/dashboard", req.url));
     }
 

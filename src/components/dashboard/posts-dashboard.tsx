@@ -1,7 +1,10 @@
 "use client";
 
-import { Activity, useState, useTransition } from "react";
 import { debounce, parseAsInteger, useQueryState } from "nuqs";
+import { Activity, useState, useTransition } from "react";
+import { DashboardNav } from "@/components/dashboard/dashboard-nav";
+import { SettingsForm } from "@/components/dashboard/settings-form";
+import { CreatePostForm } from "@/components/forms/create-post-form";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -18,9 +21,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { DashboardNav } from "@/components/dashboard/dashboard-nav";
-import { CreatePostForm } from "@/components/forms/create-post-form";
-import { SettingsForm } from "@/components/dashboard/settings-form";
 import type { DashboardPost } from "@/lib/dashboard-posts";
 import { cn } from "@/lib/utils";
 
@@ -79,7 +79,11 @@ export function PostsDashboard({
       <DashboardNav
         items={[
           { label: "Posts", href: buildHref("posts", query, page), active: currentTab === "posts" },
-          { label: "Settings", href: buildHref("settings", query, page), active: currentTab === "settings" },
+          {
+            label: "Settings",
+            href: buildHref("settings", query, page),
+            active: currentTab === "settings",
+          },
         ]}
       />
 

@@ -1,6 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
-import { getAllPosts, type Post } from "@/lib/posts-store";
 import { getPostCoverImage } from "@/lib/post-images";
+import { getAllPosts, type Post } from "@/lib/posts-store";
 
 export type { Post };
 
@@ -19,8 +19,7 @@ const MOCK_CREATORS: Creator[] = [
   { id: "3", name: "Mona Hassan", handle: "@mona", posts: 12 },
 ];
 
-const delay = (ms: number) =>
-  new Promise<void>((resolve) => setTimeout(resolve, ms));
+const delay = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
 export async function getPostFeed(): Promise<Post[]> {
   "use cache";

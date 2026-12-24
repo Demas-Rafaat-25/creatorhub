@@ -6,11 +6,7 @@ const items: { href: string; label: string }[] = [
   { href: "/admin", label: "Admin" },
 ];
 
-export default function DashboardLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex gap-6">
       <aside className="w-48 shrink-0 border-r border-slate-200 pr-4">
@@ -25,10 +21,7 @@ export default function DashboardLayout({
             ))}
           </ul>
           {/* Plain anchor: this is an Auth.js route, not a Next.js page */}
-          <a
-            href="/api/auth/signout"
-            className="mt-6 block text-sm text-slate-500 hover:underline"
-          >
+          <a href="/api/auth/signout" className="mt-6 block text-sm text-slate-500 hover:underline">
             Sign out
           </a>
         </nav>

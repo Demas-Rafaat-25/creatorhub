@@ -1,6 +1,6 @@
-import { config } from "dotenv";
-import { PrismaClient } from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
+import { PrismaClient } from "@prisma/client";
+import { config } from "dotenv";
 import { hashPassword } from "../src/lib/password";
 
 config({ path: ".env.local" });
@@ -15,19 +15,19 @@ async function main() {
     {
       email: "admin@creatorhub.dev",
       name: "Admin User",
-      password: "admin123",
+      password: process.env.SEED_ADMIN_PASSWORD || "admin123",
       role: "ADMIN" as const,
     },
     {
       email: "editor@creatorhub.dev",
       name: "Editor User",
-      password: "editor123",
+      password: process.env.SEED_EDITOR_PASSWORD || "editor123",
       role: "EDITOR" as const,
     },
     {
       email: "viewer@creatorhub.dev",
       name: "Viewer User",
-      password: "viewer123",
+      password: process.env.SEED_VIEWER_PASSWORD || "viewer123",
       role: "VIEWER" as const,
     },
   ];
@@ -54,36 +54,139 @@ async function main() {
     { title: "Editorial Guidelines", tags: ["writing"], published: true, by: "editor" },
     { title: "Caching in Practice", tags: ["nextjs", "caching"], published: true, by: "editor" },
     { title: "Draft: Product Roadmap", tags: ["planning"], published: false, by: "editor" },
-    { title: "React Server Components Explained", tags: ["react", "nextjs"], published: true, by: "editor" },
-    { title: "React 19 Actions and Forms", tags: ["react", "nextjs", "forms"], published: true, by: "editor" },
-    { title: "Optimistic UI With useOptimistic", tags: ["react", "forms"], published: true, by: "admin" },
+    {
+      title: "React Server Components Explained",
+      tags: ["react", "nextjs"],
+      published: true,
+      by: "editor",
+    },
+    {
+      title: "React 19 Actions and Forms",
+      tags: ["react", "nextjs", "forms"],
+      published: true,
+      by: "editor",
+    },
+    {
+      title: "Optimistic UI With useOptimistic",
+      tags: ["react", "forms"],
+      published: true,
+      by: "admin",
+    },
     { title: "React Hooks Cheat Sheet", tags: ["react"], published: true, by: "editor" },
     { title: "Streaming With Suspense", tags: ["react", "nextjs"], published: true, by: "editor" },
-    { title: "Preserving State With Activity", tags: ["react", "ui"], published: true, by: "admin" },
-    { title: "React Testing Library Basics", tags: ["react", "testing"], published: false, by: "editor" },
-    { title: "Next.js 16 Cache Components Guide", tags: ["nextjs", "caching"], published: true, by: "admin" },
-    { title: "Proxy and Route Protection", tags: ["nextjs", "security"], published: true, by: "admin" },
-    { title: "Server Actions Done Right", tags: ["nextjs", "react", "forms"], published: true, by: "editor" },
-    { title: "View Transitions in the App Router", tags: ["nextjs", "react", "ui"], published: true, by: "editor" },
-    { title: "Prisma Migrations Without Fear", tags: ["prisma", "postgresql"], published: true, by: "admin" },
+    {
+      title: "Preserving State With Activity",
+      tags: ["react", "ui"],
+      published: true,
+      by: "admin",
+    },
+    {
+      title: "React Testing Library Basics",
+      tags: ["react", "testing"],
+      published: false,
+      by: "editor",
+    },
+    {
+      title: "Next.js 16 Cache Components Guide",
+      tags: ["nextjs", "caching"],
+      published: true,
+      by: "admin",
+    },
+    {
+      title: "Proxy and Route Protection",
+      tags: ["nextjs", "security"],
+      published: true,
+      by: "admin",
+    },
+    {
+      title: "Server Actions Done Right",
+      tags: ["nextjs", "react", "forms"],
+      published: true,
+      by: "editor",
+    },
+    {
+      title: "View Transitions in the App Router",
+      tags: ["nextjs", "react", "ui"],
+      published: true,
+      by: "editor",
+    },
+    {
+      title: "Prisma Migrations Without Fear",
+      tags: ["prisma", "postgresql"],
+      published: true,
+      by: "admin",
+    },
     { title: "PostgreSQL Indexing Basics", tags: ["postgresql"], published: true, by: "admin" },
-    { title: "Pagination With skip and take", tags: ["prisma", "nextjs"], published: true, by: "editor" },
+    {
+      title: "Pagination With skip and take",
+      tags: ["prisma", "nextjs"],
+      published: true,
+      by: "editor",
+    },
     { title: "Tailwind v4 Design Tokens", tags: ["tailwind", "ui"], published: true, by: "editor" },
-    { title: "Building a Brand Palette With oklch", tags: ["tailwind", "design"], published: true, by: "admin" },
-    { title: "shadcn/ui Components in Practice", tags: ["ui", "react", "tailwind"], published: true, by: "editor" },
-    { title: "Accessible Dialogs and Modals", tags: ["ui", "accessibility", "react"], published: false, by: "editor" },
-    { title: "TypeScript Generics in Practice", tags: ["typescript"], published: true, by: "admin" },
-    { title: "Zod Validation Patterns", tags: ["typescript", "forms"], published: true, by: "editor" },
-    { title: "Auth.js v5 Credentials Flow", tags: ["auth", "nextjs"], published: true, by: "admin" },
-    { title: "Role Based Access Control Explained", tags: ["auth", "security"], published: true, by: "admin" },
-    { title: "URL State With nuqs", tags: ["nextjs", "react", "ui"], published: true, by: "editor" },
+    {
+      title: "Building a Brand Palette With oklch",
+      tags: ["tailwind", "design"],
+      published: true,
+      by: "admin",
+    },
+    {
+      title: "shadcn/ui Components in Practice",
+      tags: ["ui", "react", "tailwind"],
+      published: true,
+      by: "editor",
+    },
+    {
+      title: "Accessible Dialogs and Modals",
+      tags: ["ui", "accessibility", "react"],
+      published: false,
+      by: "editor",
+    },
+    {
+      title: "TypeScript Generics in Practice",
+      tags: ["typescript"],
+      published: true,
+      by: "admin",
+    },
+    {
+      title: "Zod Validation Patterns",
+      tags: ["typescript", "forms"],
+      published: true,
+      by: "editor",
+    },
+    {
+      title: "Auth.js v5 Credentials Flow",
+      tags: ["auth", "nextjs"],
+      published: true,
+      by: "admin",
+    },
+    {
+      title: "Role Based Access Control Explained",
+      tags: ["auth", "security"],
+      published: true,
+      by: "admin",
+    },
+    {
+      title: "URL State With nuqs",
+      tags: ["nextjs", "react", "ui"],
+      published: true,
+      by: "editor",
+    },
     { title: "Zustand Store Recipes", tags: ["react", "state"], published: true, by: "editor" },
-    { title: "Shareable Filters and Bookmarkable Views", tags: ["ux", "nextjs"], published: true, by: "editor" },
+    {
+      title: "Shareable Filters and Bookmarkable Views",
+      tags: ["ux", "nextjs"],
+      published: true,
+      by: "editor",
+    },
     { title: "Draft: Performance Budget", tags: ["performance"], published: false, by: "admin" },
   ];
 
   const slugify = (t: string) =>
-    t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    t
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
 
   // Slugs used by the Lab 4 seed must stay identical so re-seeding never duplicates them
   const legacySlugs: Record<string, string> = { "Draft: Product Roadmap": "draft-roadmap" };

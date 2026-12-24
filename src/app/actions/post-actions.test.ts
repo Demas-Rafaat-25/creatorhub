@@ -1,5 +1,5 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
 import type { Mock } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 // Mock the I/O boundaries only: session, database and Next's cache API
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));

@@ -1,10 +1,5 @@
-import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import {
-  checkRateLimit,
-  getClientIp,
-  resetRateLimits,
-  trackedIpCount,
-} from "./rate-limit";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { checkRateLimit, getClientIp, resetRateLimits, trackedIpCount } from "./rate-limit";
 
 describe("checkRateLimit", () => {
   beforeEach(() => {

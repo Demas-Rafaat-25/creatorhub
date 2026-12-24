@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
 test.describe("CreatorHub Publishing Flow", () => {
   test("authenticated editor can create and publish a post", async ({ page }) => {
@@ -15,7 +15,9 @@ test.describe("CreatorHub Publishing Flow", () => {
     // 3. Create Post (unique title so repeat runs never collide)
     const uniqueTitle = `Automated Post ${Date.now()}`;
     await page.getByLabel(/title/i).fill(uniqueTitle);
-    await page.getByLabel(/content/i).fill("This post was published via Playwright E2E automation.");
+    await page
+      .getByLabel(/content/i)
+      .fill("This post was published via Playwright E2E automation.");
     await page.getByRole("button", { name: /publish post/i }).click();
 
     // 4. Assert success feedback and that the new post is on the feed

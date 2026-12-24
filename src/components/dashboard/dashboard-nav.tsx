@@ -1,8 +1,8 @@
 "use client";
 
-import { startTransition, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { startTransition, useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
 export type DashboardNavItem = {
@@ -19,6 +19,7 @@ export function DashboardNav({ items }: { items: DashboardNavItem[] }) {
 
   // The new tab is rendered: tell the browser the DOM is ready so it can
   // animate from the old snapshot to the new one.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the effect must re-run when the active tab changes, even though it does not read it
   useEffect(() => {
     finishTransition.current?.();
     finishTransition.current = null;
@@ -43,10 +44,7 @@ export function DashboardNav({ items }: { items: DashboardNavItem[] }) {
   };
 
   return (
-    <nav
-      aria-label="Dashboard sections"
-      className="flex gap-4 border-b pb-2"
-    >
+    <nav aria-label="Dashboard sections" className="flex gap-4 border-b pb-2">
       {items.map((item) => (
         <Link
           key={item.label}
